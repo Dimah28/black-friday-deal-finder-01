@@ -69,6 +69,7 @@ main.wrap { padding: 18px 20px 30px; }
 .verdict.real { background: #dcf5e3; color: var(--green); }
 .verdict.solid { background: #fff3cd; color: var(--amber); }
 .verdict.meh { background: #ececec; color: var(--grey); }
+.verdict.pick { background: #141414; color: #ffb020; }
 .why { font-size: 14px; margin: 0; }
 .checked { font-size: 12px; color: var(--muted); }
 .store-link {

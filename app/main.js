@@ -38,11 +38,19 @@ function statsBar() {
   </div>`;
 }
 
+function bestPick() {
+  // Deepest cut that still saves real money (>= $50): the single best buy.
+  const cands = deals.filter((d) => save(d) >= 50);
+  return cands.reduce((a, b) => (pct(b) > pct(a) ? b : a), cands[0]);
+}
+
 function card(d) {
   const v = verdict(d);
+  const pick = d.id === bestPick().id ? `<span class="verdict pick">★ BEST PICK</span> ` : "";
   return `
   <article class="card">
     <span class="verdict ${v.key}">${v.label} · ${pct(d)}% OFF</span>
+    ${pick}
     <h3><a href="#/deal/${d.id}">${esc(d.title)}</a></h3>
     <div class="meta">${esc(d.store)} · ${esc(d.category)}</div>
     <div class="prices"><span class="now">${money(d.price)}</span><span class="was">${money(d.was)}</span><span class="save">save ${money(save(d))}</span></div>
